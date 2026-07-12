@@ -124,7 +124,7 @@ stage_wise_adjustment <- function(
 #' results <- calculate_fdr_per_region_adjustment(results)
 #' }
 #' @noRd
-#' @importFrom dplyr relocate
+#' @importFrom dplyr relocate reframe
 calculate_fdr_per_region_adjustment <- function(results){
 
     if(!"tripletID" %in% colnames(results)){
@@ -135,7 +135,7 @@ calculate_fdr_per_region_adjustment <- function(results){
         fdr.col <- gsub("pval|pvalue","fdr",pval.col)
         fdr.by.region <- results %>%
             group_by(.data$regionID) %>%
-            summarise(
+            reframe(
                 "fdr.by.region" = p.adjust(.data[[pval.col]], method = "fdr"),
                 "tripletID" = .data$tripletID
             )
